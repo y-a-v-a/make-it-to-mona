@@ -1,0 +1,201 @@
+@font-face { font-family: "Londrina Solid"; font-weight: 400; font-display: swap; src: url(fonts/londrina-solid-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Londrina Solid"; font-weight: 900; font-display: swap; src: url(fonts/londrina-solid-latin-900-normal.woff2) format("woff2"); }
+@font-face { font-family: "Patrick Hand SC"; font-display: swap; src: url(fonts/patrick-hand-sc-latin-400-normal.woff2) format("woff2"); }
+
+:root {
+  --ink: #17141d;
+  --paper: #fbfaf6;
+  --red: #ea3a1c;
+  --yellow: #ffd23f;
+  --blue: #2f5f97;
+  --line: 3px;
+  --gutter: clamp(8px, 1.6vmin, 14px);
+  /* Page margins, clear of notches and rounded corners */
+  --top: max(var(--gutter), env(safe-area-inset-top));
+  --right: max(var(--gutter), env(safe-area-inset-right));
+  --bottom: max(var(--gutter), env(safe-area-inset-bottom));
+  --left: max(var(--gutter), env(safe-area-inset-left));
+  --lettering: "Patrick Hand SC", "Comic Sans MS", "Chalkboard SE", sans-serif;
+  --display: "Londrina Solid", Impact, "Arial Narrow", sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body {
+  background: var(--paper); color: var(--ink); font: 18px/1.25 var(--lettering);
+  transition: background-color 0.5s; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+body[data-mode="cover"] { background: var(--red); }
+h1, h2, p, dl, dd, figure, ol { margin: 0; padding: 0; }
+
+#print { position: fixed; inset: 0; width: 100%; height: 100%; }
+.panel { border: var(--line) solid var(--ink); }
+
+/* --- The picture: part of the cover first, then the whole page ------------- */
+#scene {
+  position: fixed; inset: var(--top) var(--right) var(--bottom) var(--left);
+  overflow: hidden; touch-action: none; transition: inset 0.6s cubic-bezier(0.3, 0, 0.1, 1);
+}
+body[data-mode="cover"] #scene { left: 42%; }
+body[data-mode="won"] #scene { visibility: hidden; }
+body[data-mode="cover"] :is(#clock, #crowd, #pardon, #restart), body[data-mode="won"] :is(#tools, #stick) { display: none; }
+
+.caption {
+  position: absolute; padding: 4px 12px 5px; background: var(--yellow); color: var(--ink);
+  border: var(--line) solid var(--ink);
+}
+#clock { left: calc(-1 * var(--line)); top: calc(-1 * var(--line)); display: flex; align-items: baseline; gap: 12px; }
+#time { font: 400 34px/1 var(--display); min-width: 3.1em; font-variant-numeric: tabular-nums; }
+#crowd { left: calc(-1 * var(--line)); bottom: calc(-1 * var(--line)); background: var(--paper); }
+
+#pardon {
+  position: absolute; right: 16px; bottom: 16px; padding: 8px 18px 10px; overflow: hidden;
+  font: 900 30px/1 var(--display); color: var(--ink); background: var(--paper);
+  border: var(--line) solid var(--ink); border-radius: 26px; touch-action: manipulation;
+}
+#pardon .fill { position: absolute; inset: 0; background: var(--yellow); transform: scaleX(var(--ready, 1)); transform-origin: left; }
+#pardon .label, #pardon kbd { position: relative; vertical-align: middle; }
+
+/* --- Buttons and keys --------------------------------------------------------- */
+button { cursor: pointer; color: inherit; }
+button:focus-visible, input:focus-visible { outline: 4px solid var(--blue); outline-offset: 3px; }
+.big, #nameForm button {
+  font: 900 26px/1 var(--display); padding: 9px 20px 11px; color: var(--ink); background: var(--yellow);
+  border: var(--line) solid var(--ink); border-radius: 0; touch-action: manipulation;
+}
+:is(.big, #nameForm button, #pardon, #tools button):active { translate: 0 2px; }
+#nameForm button.plain { background: none; border-color: transparent; font-weight: 400; }
+kbd {
+  display: inline-block; min-width: 1.7em; padding: 1px 7px 2px; margin-right: 3px; text-align: center;
+  font: 17px/1.3 var(--lettering); color: var(--ink); background: var(--paper); border: 2px solid var(--ink); border-radius: 5px;
+}
+.with-touch { display: none; }
+body.touch .with-touch { display: block; }
+body.touch .with-keys { display: none; }
+
+#tools { position: fixed; top: calc(var(--top) + 10px); right: calc(var(--right) + 12px); display: flex; gap: 10px; }
+#tools button { width: 46px; height: 46px; padding: 9px; background: var(--paper); border: var(--line) solid var(--ink); border-radius: 50%; touch-action: manipulation; }
+#tools svg { display: block; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+#stick {
+  position: fixed; width: 116px; height: 116px; margin: -58px 0 0 -58px; border-radius: 50%; pointer-events: none;
+  border: var(--line) solid var(--ink); background: rgb(251 250 246 / 0.45);
+}
+#stick i {
+  position: absolute; inset: 31px; border-radius: 50%; background: var(--red); border: var(--line) solid var(--ink);
+  transform: translate(var(--x, 0), var(--y, 0));
+}
+
+/* --- Cover ------------------------------------------------------------------------ */
+#cover {
+  position: fixed; left: var(--left); top: var(--top); bottom: var(--bottom); width: calc(42% - var(--left) - var(--gutter));
+  padding: clamp(12px, 3vmin, 34px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  gap: clamp(10px, 2.4vh, 22px); color: var(--paper); transition: opacity 0.25s, visibility 0.25s;
+}
+body:not([data-mode="cover"]) #cover { opacity: 0; visibility: hidden; }
+#cover .series { font-size: clamp(16px, 2.6vmin, 24px); padding: 2px 12px 3px; color: var(--ink); background: var(--yellow); border: var(--line) solid var(--ink); }
+#cover h1 {
+  font: 900 clamp(48px, min(10.2vw, 21vh), 190px)/0.84 var(--display); text-transform: uppercase; white-space: nowrap;
+  -webkit-text-stroke: clamp(8px, 1.3vmin, 14px) var(--ink); paint-order: stroke fill; margin-left: -0.02em;
+}
+#cover .blurb { max-width: 25em; font-size: clamp(17px, 2.7vmin, 24px); }
+#cover dl { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+body.touch #cover dl { display: none; }
+#cover dl div { display: flex; align-items: center; gap: 6px; }
+#cover .best:empty { display: none; }
+
+/* --- Balloons ------------------------------------------------------------------------ */
+#balloons { position: absolute; inset: 0; pointer-events: none; }
+.balloon {
+  position: absolute; left: 0; top: 0; max-width: min(230px, 62%); padding: 6px 13px 8px; text-align: center; text-wrap: balance;
+  font-size: clamp(16px, 2.4vmin, 21px); line-height: 1.08; background: var(--paper); border: 2.5px solid var(--ink); border-radius: 14px;
+  --slant: 7px;
+}
+/* The tail: an ink triangle with a slightly smaller paper one on top */
+.balloon::before, .balloon::after { content: ""; position: absolute; left: var(--tail-x, 20px); top: 100%; clip-path: polygon(0 0, 100% 0, 40% 100%); }
+.balloon::before { width: 17px; height: var(--tail-y, 14px); background: var(--ink); }
+.balloon::after { width: 11px; height: calc(var(--tail-y, 14px) - 7px); margin: -3px 0 0 3px; background: inherit; }
+.balloon.you { font: 900 clamp(24px, 4vmin, 34px)/1 var(--display); background: var(--yellow); }
+.balloon.bump, .balloon.flash { font: 400 clamp(20px, 3.2vmin, 27px)/1 var(--display); }
+
+/* Points at you, for when the crowd closes in */
+#you { position: absolute; left: -11px; top: -20px; width: 22px; height: 18px; background: var(--ink); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+#you::after { content: ""; position: absolute; inset: 3px 5px 5px; background: var(--red); clip-path: inherit; }
+body[data-mode="cover"] #you { display: none; }
+
+#touche { position: absolute; left: 50%; top: 64%; width: min(560px, 90%, 92vh); translate: -50% -50%; animation: burst 0.28s cubic-bezier(0.2, 1.6, 0.5, 1); }
+#touche svg { display: block; overflow: visible; }
+#touche path { fill: var(--yellow); stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: miter; }
+#touche span {
+  position: absolute; inset: 0; display: grid; place-items: center; rotate: -6deg; color: var(--red);
+  font: 900 clamp(44px, min(15vw, 20vh), 112px)/1 var(--display); -webkit-text-stroke: clamp(6px, 1.2vmin, 11px) var(--ink); paint-order: stroke fill;
+}
+@keyframes burst { from { scale: 0.3; } }
+
+/* --- The last page ---------------------------------------------------------------------- */
+#ending {
+  position: fixed; inset: var(--top) var(--right) var(--bottom) var(--left); display: grid; gap: var(--gutter);
+  grid-template: "her out" minmax(0, 1.55fr) "her scores" minmax(230px, 1fr) / minmax(0, 0.62fr) minmax(0, 1fr);
+}
+#closeUp { grid-area: her; position: relative; }
+#reverse { grid-area: out; position: relative; }
+#ending figcaption { left: calc(-1 * var(--line)); top: calc(-1 * var(--line)); }
+#ending .last { right: calc(-1 * var(--line)); bottom: calc(-1 * var(--line)); max-width: 88%; }
+#result b { display: block; font: 400 clamp(38px, 7vmin, 62px)/1 var(--display); }
+#scores {
+  grid-area: scores; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 28px; padding: clamp(8px, 2vmin, 20px) clamp(12px, 2.6vmin, 28px);
+  background: var(--paper); overflow: auto; align-items: center;
+}
+#scores h2 { font: 900 clamp(28px, 5.4vmin, 46px)/0.95 var(--display); color: var(--red); }
+.report { display: grid; gap: clamp(6px, 1.4vmin, 14px); justify-items: start; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 5px; }
+#name {
+  width: 4.6em; padding: 3px 4px 5px 10px; font: 400 30px/1 var(--display); letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink); background: #fff; border: var(--line) solid var(--ink); border-radius: 0; user-select: text; -webkit-user-select: text;
+}
+#name::placeholder { color: #b9b4ab; }
+#leaderboard { list-style: none; counter-reset: rank; min-width: 178px; font-size: 18px; line-height: 1.22; }
+#leaderboard:empty { display: none; }
+#leaderboard li { display: flex; gap: 9px; padding: 0 7px; counter-increment: rank; }
+#leaderboard li::before { content: counter(rank); width: 1.2em; text-align: right; color: var(--blue); }
+#leaderboard .who { flex: 1; letter-spacing: 0.08em; }
+#leaderboard .new { background: var(--yellow); }
+
+#sorry { position: fixed; inset: auto 10% 20%; padding: 20px; background: var(--paper); border: var(--line) solid var(--ink); font-size: 22px; }
+
+/* --- Upright screens: title above the picture, panels below each other -------------------- */
+@media (orientation: portrait) {
+  body[data-mode="cover"] #scene { left: var(--left); top: 53%; }
+  #cover { width: auto; right: var(--right); bottom: 47%; padding: 10px 14px; justify-content: space-evenly; gap: 8px; }
+  #cover h1 { font-size: min(25vw, 14.5vh); }
+  #ending { grid-template: "her" minmax(0, 1.1fr) "out" minmax(0, 0.9fr) "scores" auto / minmax(0, 1fr); }
+  #scores { max-height: 40vh; align-items: start; }
+  #closeUp #result { top: auto; bottom: calc(-1 * var(--line)); }
+  #ending .last { font-size: 15px; }
+  #name { width: 3.9em; }
+  #scores:has(#nameForm:not([hidden])) { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* --- Small screens: sign first, then see the list ---------------------------------------------- */
+@media (orientation: portrait), (max-height: 520px) {
+  #scores:has(#nameForm:not([hidden])) #leaderboard { display: none; }
+}
+
+/* --- Phones on their side --------------------------------------------------------------------- */
+@media (max-height: 520px) and (orientation: landscape) {
+  body { font-size: 15px; }
+  #cover { padding: 4px 12px; gap: 7px; }
+  #cover h1 { font-size: min(10.4vw, 25vh); }
+  #time { font-size: 26px; }
+  .big, #nameForm button { font-size: 21px; padding: 6px 14px 8px; }
+  #ending { grid-template: "her out scores" minmax(0, 1fr) / minmax(0, 0.6fr) minmax(0, 0.8fr) minmax(290px, 0.8fr); }
+  #scores { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  #ending .last { font-size: 13px; }
+  #name { font-size: 24px; }
+  #leaderboard { font-size: 15px; line-height: 1.15; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
