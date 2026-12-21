@@ -29,6 +29,11 @@ The room gets busier the longer you take. When your time makes the top 10, you c
 leave a name of up to 4 letters or digits. The leaderboard is stored in your
 browser's localStorage, so it is local to that browser.
 
+## Version 2
+
+[`v2/`](v2/) holds a complete rewrite of the game as a comic book, seen from inside the
+crowd. It has its own [README](v2/README.md); start it with `npm run start:v2`.
+
 ## Tweaking
 
 All tunable values live in the `CONFIG` object at the top of the script in
