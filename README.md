@@ -32,7 +32,8 @@ browser's localStorage, so it is local to that browser.
 ## Version 2
 
 [`v2/`](v2/) holds a complete rewrite of the game as a comic book, seen from inside the
-crowd. It has its own [README](v2/README.md); start it with `npm run start:v2`.
+crowd. Play it online at <https://y-a-v-a.github.io/make-it-to-mona/v2/>, or read its
+[README](v2/README.md) to run it yourself.
 
 ## Tweaking
 
@@ -62,7 +63,7 @@ npm test
 ## Deployment
 
 `.github/workflows/pages.yml` runs the tests on every push and pull request. On
-`main`, when the tests pass, it publishes `index.html` to GitHub Pages. This needs
+`main`, when the tests pass, it publishes both versions to GitHub Pages. This needs
 Pages to be set to deploy from GitHub Actions (Settings > Pages > Source).
 
 ## License
