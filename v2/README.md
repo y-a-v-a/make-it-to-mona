@@ -52,6 +52,23 @@ each one, so page layouts, including the last page with its two pictures, are pl
 
 Add `?seed=11` to the address to get the same crowd every time.
 
+## The film
+
+`npm run film:v2` makes a 16.5 second video about the game, for social media: 1080 by 1080,
+in `film/out/`. It films the game's own renderer frame by frame, which takes a few minutes,
+so it is just as smooth on a slow computer. It needs [ffmpeg](https://ffmpeg.org), and
+Python with `numpy` and `scipy` for the music; set `PYTHON` to use another Python than
+`python3`.
+
+| | |
+| --- | --- |
+| `film/film.js` | The six shots: a bot walks one real visit, always the same one, and the camera drops in |
+| `film/film.html`, `film.css` | The captions, title and end card |
+| `film/music.py` | The waltz, the crowd and the cameras, all synthesized. The cuts fall on its beat |
+| `film/make.mjs` | Films the shots in parallel, and puts picture and sound together |
+
+After changing one shot, `npm run film:v2 -- push` films only that one again.
+
 ## Tests
 
 `npm test` in the root of the repository runs these too. The simulation is tested in Node,

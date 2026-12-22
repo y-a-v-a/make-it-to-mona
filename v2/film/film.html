@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Make It to Mona, the film set</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="film.css">
+<script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<script type="module" src="film.js"></script>
+</head>
+<body>
+<canvas id="print"></canvas>
+
+<main id="scene" class="panel">
+  <div id="balloons"><i id="you"></i></div>
+  <div id="clock" class="caption"><span id="time">0:00.0</span> <span id="togo"></span></div>
+  <button id="pardon"><span class="fill"></span><span class="label">Pardon!</span> <kbd>space</kbd></button>
+  <div id="touche" hidden><svg viewBox="-100 -62 200 124"><path/></svg><span>Touch&eacute;!</span></div>
+  <div class="caption say" id="one"></div>
+  <div class="caption say" id="two"></div>
+</main>
+
+<h1 id="title" hidden><span>Make it</span><br><span>to Mona</span></h1>
+<p id="what" class="caption" hidden>A browser game. The Louvre, room 711.</p>
+<section id="card" hidden>
+  <h2>Can you make it to Mona?</h2>
+  <p class="caption">y-a-v-a.github.io/make-it-to-mona/v2</p>
+</section>
+</body>
+</html>
