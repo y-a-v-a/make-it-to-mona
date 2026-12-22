@@ -4,7 +4,12 @@ A small browser game: you are a visitor in the crowded room where the Mona Lisa
 hangs. Push your way through the crowd and touch the fence right in front of the
 painting.
 
-The whole game is a single `index.html` (HTML, CSS and JavaScript), rendered with
+| [Version 1](https://y-a-v-a.github.io/make-it-to-mona/) | [Version 2](https://y-a-v-a.github.io/make-it-to-mona/v2/) |
+| --- | --- |
+| ![Version 1: the room from above, with you in yellow at the back of the crowd](docs/v1-crowd.jpg) | ![Version 2: a comic book panel from inside the crowd, with people making way](v2/docs/crowd.jpg) |
+| ![Version 1: you made it in 19.6 seconds, and signed the leaderboard](docs/v1-ending.jpg) | ![Version 2: the Mona Lisa winks at you, and you see what she sees](v2/docs/ending.jpg) |
+
+The whole first version is a single `index.html` (HTML, CSS and JavaScript), rendered with
 [Three.js](https://threejs.org/) loaded from a CDN. `manifest.webmanifest` and
 `icons/` only serve adding the game to a phone's home screen.
 
