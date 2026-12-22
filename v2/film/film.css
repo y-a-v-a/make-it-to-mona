@@ -1,0 +1,38 @@
+/* On top of the game's own style.css. The page is 540 x 540 and filmed at twice that size;
+   everything is lettered larger than in the game, to stay readable in a feed on a phone. */
+*, *::before, *::after { transition: none !important; animation: none !important; }   /* film.js moves everything, frame by frame */
+body { background: var(--paper); }
+body.red { background: var(--red); }
+
+/* --- The game --- */
+#scene { visibility: visible !important; }
+#clock { font-size: 22px; }
+#time { font-size: 40px; }
+#togo { font-size: 28px; }
+#pardon { font-size: 34px; right: 10px; bottom: 9px; padding: 8px 14px 10px; }
+#you { width: 30px; height: 25px; left: -15px; top: -29px; }
+.balloon { font-size: 25px; max-width: 270px; }
+.balloon.you { font-size: 46px; padding: 8px 18px 11px; }
+.balloon.bump, .balloon.flash { font-size: 32px; }
+.balloon.flash { max-width: 215px; }
+#touche { width: 440px; top: 71%; }
+#touche span { font-size: 96px; -webkit-text-stroke-width: 11px; }
+
+/* --- The narrator --- */
+.say { font-size: 33px; line-height: 1.05; padding: 7px 15px 9px; }
+.say:empty { display: none; }
+#one { left: -3px; bottom: -3px; }
+#two { right: -3px; bottom: -3px; }
+.play #one { font-size: 31px; white-space: nowrap; }
+#one b { display: block; font: 400 62px/1 var(--display); }
+
+/* --- Title and end card --- */
+#title {
+  position: fixed; left: 0; right: 0; top: 14px; text-align: center; color: var(--paper); text-transform: uppercase;
+  font: 900 144px/0.84 var(--display); -webkit-text-stroke: 13px var(--ink); paint-order: stroke fill;
+}
+#title span { display: inline-block; }
+#what { left: 50%; top: 262px; translate: -50% 0; font-size: 27px; white-space: nowrap; padding: 5px 16px 7px; }
+#card { position: fixed; left: 8px; right: 8px; bottom: 16px; display: grid; justify-items: center; gap: 14px; }
+#card h2 { font: 900 54px/0.95 var(--display); color: var(--paper); -webkit-text-stroke: 8px var(--ink); paint-order: stroke fill; white-space: nowrap; }
+#card .caption { position: static; font: 400 29px/1 var(--display); white-space: nowrap; padding: 9px 13px 12px; }
