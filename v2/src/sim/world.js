@@ -21,7 +21,6 @@ export class World {
     this.random = createRandom(seed);
     this.people = [];
     this.events = [];           // what happened since the last takeEvents()
-    this.time = 0;              // how long the room has been open to you
     this.clock = 0;             // your time: starts when you first move
     this.started = false;
     this.won = false;
@@ -35,15 +34,14 @@ export class World {
 
     this.#populate();
     for (let t = 0; t < WARM_UP; t += STEP) this.step(STEP);
-    this.time = 0;
     this.events.length = 0;
     this.#addPlayer();
   }
 
-  /** How many visitors the room holds right now; it slowly rises. */
+  /** How many visitors the room holds right now. It rises with your clock, so taking your time before you start is free. */
   get crowdTarget() {
     const { CROWD_START, CROWD_MAX, CROWD_GROWTH_PER_MINUTE } = this.config;
-    return Math.floor(Math.min(CROWD_MAX, CROWD_START + (CROWD_GROWTH_PER_MINUTE * this.time) / 60));
+    return Math.floor(Math.min(CROWD_MAX, CROWD_START + (CROWD_GROWTH_PER_MINUTE * this.clock) / 60));
   }
 
   /** Meters between you and the railing. */
@@ -57,7 +55,6 @@ export class World {
 
   /** @param {number} dt @param {Input} [input] */
   step(dt, input = { x: 0, z: 0 }) {
-    this.time += dt;
     this.#admitVisitors(dt);
 
     const bodies = this.player ? [...this.people, this.player] : this.people;

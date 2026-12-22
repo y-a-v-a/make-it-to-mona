@@ -154,6 +154,7 @@ body[data-mode="cover"] #you { display: none; }
   width: 4.6em; padding: 3px 4px 5px 10px; font: 400 30px/1 var(--display); letter-spacing: 0.12em; text-transform: uppercase;
   color: var(--ink); background: #fff; border: var(--line) solid var(--ink); border-radius: 0; user-select: text; -webkit-user-select: text;
 }
+#notice:empty { display: none; }
 #name::placeholder { color: #b9b4ab; }
 #leaderboard { list-style: none; counter-reset: rank; min-width: 178px; font-size: 18px; line-height: 1.22; }
 #leaderboard:empty { display: none; }

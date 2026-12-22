@@ -8,7 +8,10 @@ instead of looking down on it, and the room is a comic book.
 
 ## Play
 
-JavaScript modules don't load from `file://`, so start the little server first:
+Play online at <https://y-a-v-a.github.io/make-it-to-mona/v2/>.
+
+To run it yourself, start the little server first, because JavaScript modules don't load
+from `file://`:
 
 ```sh
 npm run start:v2      # from the root of the repository, then open http://localhost:8711
@@ -22,7 +25,7 @@ Three.js comes from a CDN, so you need to be online.
 | Say pardon | Space | The Pardon! button |
 | Start over | R | The round arrow |
 
-- Your clock starts when you take your first step.
+- Your clock starts when you take your first step, and so does the growth of the crowd.
 - Pushing works, slowly. People who stand and watch are much harder to move than people who walk.
 - **Pardon!** makes the people ahead of you step aside for a moment. After that it takes
   five seconds before anybody listens again.

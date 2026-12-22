@@ -26,10 +26,14 @@ export function qualifies(time) {
   return list.length < CONFIG.LEADERBOARD_SIZE || time < list.at(-1).time;
 }
 
-/** @returns the new entry, so it can be pointed out in the list */
+/** @returns the new entry, so it can be pointed out in the list; null when it could not be saved */
 export function addScore(name, time) {
   const entry = { name, time, at: Date.now() };
   const list = [...readScores(), entry].sort((a, b) => a.time - b.time).slice(0, CONFIG.LEADERBOARD_SIZE);
-  try { localStorage.setItem(KEY, JSON.stringify(list)); } catch { /* storage is full or off limits */ }
-  return entry;
+  try {
+    localStorage.setItem(KEY, JSON.stringify(list));
+    return entry;
+  } catch {
+    return null;   // storage is full or off limits
+  }
 }

@@ -32,11 +32,12 @@ test('the leaderboard keeps the fastest times, in order', () => {
   assert.equal(qualifies(scores.at(-1).time - 1), true);
 });
 
-test('broken or blocked storage is no reason not to play', () => {
+test('broken or blocked storage is no reason not to play, but a lost score is reported', () => {
   useStorage({ getItem: () => '{"not": "a list"}', setItem: () => { throw new Error('full'); } });
   assert.deepEqual(readScores(), []);
-  assert.equal(addScore('MONA', 12).name, 'MONA');
+  assert.equal(addScore('MONA', 12), null);
   useStorage(undefined);
+  assert.equal(addScore('MONA', 12), null);
   assert.deepEqual(readScores(), []);
   assert.equal(qualifies(12), true);
 });

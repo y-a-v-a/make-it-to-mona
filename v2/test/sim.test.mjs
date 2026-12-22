@@ -38,10 +38,17 @@ test('the room fills up over time, but never past its maximum', () => {
   const world = new World({ seed: 5, config: { ...CONFIG, CROWD_GROWTH_PER_MINUTE: 90 } });
   const start = world.people.length;
   let most = 0;
-  run(world, 75, undefined, (w) => { most = Math.max(most, w.people.length); });
+  run(world, 75, SOUTH, (w) => { most = Math.max(most, w.people.length); });
   assert.ok(start >= CONFIG.CROWD_START * 0.9 && start <= CONFIG.CROWD_START + 10, `started with ${start}`);
   assert.ok(most <= CONFIG.CROWD_MAX, `${most} visitors`);
   assert.ok(world.people.length >= CONFIG.CROWD_MAX * 0.85, `only ${world.people.length} visitors in the end`);
+});
+
+test('the room does not fill up while you are still reading the instructions', () => {
+  const world = run(new World({ seed: 11 }), 90);
+  assert.equal(world.crowdTarget, CONFIG.CROWD_START);
+  // A guided tour can still push it over for a moment
+  assert.ok(world.people.length <= CONFIG.CROWD_START + CONFIG.TOUR_SIZE[1] + 1, `${world.people.length} visitors`);
 });
 
 test('visitors come in, watch, and leave through the doors near the front', () => {

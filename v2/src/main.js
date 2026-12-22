@@ -34,10 +34,14 @@ let lastSeed = 0;
 let world = newWorld();
 let wonFor = 0;                // seconds since you touched the railing
 
-function newWorld() {
+function newWorld(seed = pickSeed()) {
+  lastSeed = seed;
+  return new World({ seed });
+}
+
+function pickSeed() {
   const fixed = new URLSearchParams(location.search).get('seed');
-  lastSeed = fixed ? Number(fixed) : Math.floor(Math.random() * 2 ** 31);
-  return new World({ seed: lastSeed });
+  return fixed ? Number(fixed) : Math.floor(Math.random() * 2 ** 31);
 }
 
 function setMode(next) {
@@ -48,6 +52,7 @@ function setMode(next) {
 // --- Turning pages ----------------------------------------------------------------
 function enter() {
   if (mode !== 'cover') return;
+  world = newWorld(lastSeed);     // the crowd kept moving on the cover; everyone gets the same start
   setMode('play');
   $('enter').blur();
 }
@@ -77,6 +82,7 @@ function showEnding() {
   $('ending').hidden = false;
   balloons.clear();
   showScores();
+  $('notice').textContent = '';
   setMode('won');
   $('name').value = '';
   // On a phone, the on-screen keyboard would cover the pictures
@@ -97,6 +103,7 @@ function finishSigning(sign) {
   $('again').hidden = false;
   $('again').focus({ preventScroll: true });
   showScores(entry);
+  if (sign && name && !entry) $('notice').textContent = "Your score couldn't be saved: this browser's storage is full or turned off.";
 }
 
 function showScores(added = null) {

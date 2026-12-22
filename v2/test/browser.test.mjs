@@ -63,6 +63,20 @@ test('an arrow key takes you into the room and starts the clock', async () => {
   await context.close();
 });
 
+test('waiting on the cover does not change the room you walk into', async () => {
+  const { page, context } = await open();
+  const [entered, fresh] = await page.evaluate(async () => {
+    const { World } = await import('/src/sim/world.js');
+    const { STEP, enter, seed } = window.mona;
+    const where = (world) => [world.player, ...world.people].map(({ x, z }) => [x, z]);
+    for (let i = 0; i < 30 / STEP; i++) window.mona.world.step(STEP);
+    enter();
+    return [where(window.mona.world), where(new World({ seed }))];
+  });
+  assert.deepEqual(entered, fresh);
+  await context.close();
+});
+
 test('space says pardon, and the button shows when you can say it again', async () => {
   const { page, context } = await open();
   await page.click('#enter');
@@ -97,6 +111,19 @@ test('winning turns the page; your name goes in the guest book and stays there',
   await page.waitForFunction(() => window.mona);
   assert.match(await page.textContent('#best'), /R2D/);
   assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('you are told when your score could not be saved', async () => {
+  const { page, context } = await open();
+  await page.evaluate(() => { Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); }; });
+  await page.click('#enter');
+  await win(page);
+  await page.fill('#name', 'MONA');
+  await page.click('#nameForm [type=submit]');
+  assert.match(await page.textContent('#notice'), /couldn't be saved/);
+  assert.equal(await page.isVisible('#notice'), true);
+  assert.equal(await page.isVisible('#again'), true);
   await context.close();
 });
 
@@ -162,6 +189,10 @@ test('the page only links to files that exist, and pins the Three.js version of 
   ];
   assert.ok(links.length > 8);
   for (const link of links) assert.equal((await fetch(new URL(link, site.url))).status, 200, link);
+  // ...and GitHub Pages gets all of them, plus the modules that main.js imports
+  const workflow = await readFile(new URL('../../.github/workflows/pages.yml', import.meta.url), 'utf8');
+  const published = workflow.match(/cp -r (.+) _site\/v2\//)[1].split(' ');
+  for (const link of [...links, 'src/sim/world.js']) assert.ok(published.includes(`v2/${link.split('/')[0]}`), `${link} is not published`);
   for (const icon of manifest.icons) {
     const png = await readFile(new URL(`../${icon.src}`, import.meta.url));
     assert.equal(`${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`, icon.sizes);
