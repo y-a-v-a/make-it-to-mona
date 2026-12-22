@@ -29,6 +29,12 @@ The room gets busier the longer you take. When your time makes the top 10, you c
 leave a name of up to 4 letters or digits. The leaderboard is stored in your
 browser's localStorage, so it is local to that browser.
 
+## Version 2
+
+[`v2/`](v2/) holds a complete rewrite of the game as a comic book, seen from inside the
+crowd. Play it online at <https://y-a-v-a.github.io/make-it-to-mona/v2/>, or read its
+[README](v2/README.md) to run it yourself.
+
 ## Tweaking
 
 All tunable values live in the `CONFIG` object at the top of the script in
@@ -57,7 +63,7 @@ npm test
 ## Deployment
 
 `.github/workflows/pages.yml` runs the tests on every push and pull request. On
-`main`, when the tests pass, it publishes `index.html` to GitHub Pages. This needs
+`main`, when the tests pass, it publishes both versions to GitHub Pages. This needs
 Pages to be set to deploy from GitHub Actions (Settings > Pages > Source).
 
 ## License

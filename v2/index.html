@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Make It to Mona</title>
+<meta name="description" content="Get through the crowd in room 711 of the Louvre and touch the railing in front of the Mona Lisa.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#ea3a1c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mona">
+<link rel="preload" href="fonts/londrina-solid-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<script type="module" src="src/main.js"></script>
+</head>
+<body data-mode="cover">
+<canvas id="print" aria-hidden="true"></canvas>
+
+<header id="cover">
+  <p class="series">Paris, room 711</p>
+  <h1>Make It <br>to Mona</h1>
+  <p class="blurb">She hangs at the far end. Everybody else is here to see her too. Get through the crowd and touch the railing right in front of her.</p>
+  <button type="button" id="enter" class="big">Go in</button>
+  <dl class="with-keys">
+    <div><dt><kbd>&larr;</kbd><kbd>&uarr;</kbd><kbd>&darr;</kbd><kbd>&rarr;</kbd></dt><dd>walk</dd></div>
+    <div><dt><kbd>space</kbd></dt><dd>say pardon</dd></div>
+    <div><dt><kbd>R</kbd></dt><dd>start over</dd></div>
+  </dl>
+  <p class="with-touch">Drag anywhere to walk. Tap <strong>Pardon!</strong> when you are stuck.</p>
+  <p class="best" id="best"></p>
+  <p class="home-tip" id="homeTip" hidden>For full screen: tap Share, then Add to Home Screen.</p>
+</header>
+
+<main id="scene" class="panel" aria-label="The room">
+  <div id="balloons" aria-hidden="true"><i id="you"></i></div>
+  <div id="clock" class="caption"><span id="time" role="timer">0:00.0</span> <span id="togo"></span></div>
+  <div id="crowd" class="caption"></div>
+  <button type="button" id="pardon">
+    <span class="fill" aria-hidden="true"></span><span class="label">Pardon!</span> <kbd class="with-keys">space</kbd>
+  </button>
+  <div id="touche" aria-hidden="true" hidden>
+    <svg viewBox="-100 -62 200 124"><path/></svg><span>Touch&eacute;!</span>
+  </div>
+</main>
+
+<section id="ending" aria-label="You made it" hidden>
+  <figure id="closeUp" class="panel"><figcaption class="caption" id="result"></figcaption></figure>
+  <figure id="reverse" class="panel">
+    <figcaption class="caption">What she sees.</figcaption>
+    <p class="caption last">At the back: The Wedding at Cana, 67 square meters. Nobody has turned around yet.</p>
+  </figure>
+  <div id="scores" class="panel">
+    <div class="report">
+      <h2 id="verdict"></h2>
+      <p id="manners"></p>
+      <form id="nameForm" hidden>
+        <label for="name">That is a top 10 time. Sign the guest book:</label>
+        <div class="row">
+          <input id="name" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" placeholder="NAME">
+          <button type="submit">Sign</button>
+          <button type="button" id="skip" class="plain">Skip</button>
+        </div>
+      </form>
+      <p id="notice" role="status"></p>
+      <button type="button" id="again" class="big">Visit again</button>
+    </div>
+    <ol id="leaderboard" aria-label="Fastest visits"></ol>
+  </div>
+</section>
+
+<nav id="tools">
+  <button type="button" id="fullscreen" aria-label="Full screen" hidden>
+    <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+  </button>
+  <button type="button" id="restart" aria-label="Start over">
+    <svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.2-5.1M19 3v5h-5"/></svg>
+  </button>
+</nav>
+<div id="stick" hidden><i></i></div>
+<p id="sorry" hidden></p>
+</body>
+</html>
